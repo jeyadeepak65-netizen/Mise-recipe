@@ -1,0 +1,47 @@
+/* ---- Mobile compatibility ---- */
+html{-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+body{min-width:320px;overflow-wrap:anywhere}
+button,label,.chip,.meal{touch-action:manipulation}
+header.top{padding-top:env(safe-area-inset-top,0px)}
+main{padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}
+#sugBox{max-height:min(300px,45vh);-webkit-overflow-scrolling:touch}
+/* 16px inputs stop iOS Safari from zooming the page on focus */
+.field input,.qtyrow input{font-size:16px}
+.bar .sum{flex:1}.bar .btn{flex:none}
+
+/* Bigger tap targets on touch screens */
+@media (pointer:coarse){
+  .btn,.seg button{min-height:44px}
+  button.chip,.chip.sug{min-height:40px}
+  .tracker button,.top .ghost{min-height:40px}
+  .chip.have button{min-width:32px;min-height:32px}
+  .check{min-height:52px}
+}
+
+@media (max-width:760px){
+  .panel.sticky .pic{max-width:260px}
+  .cook-head h1{font-size:clamp(24px,7vw,34px)}
+}
+@media (max-width:480px){
+  .dish{grid-template-columns:96px minmax(0,1fr)}
+  .dish h3{font-size:18px}
+  .step{padding:14px;gap:10px;grid-template-columns:28px minmax(0,1fr)}
+  .step .n{width:28px;height:28px}
+  .panel{padding:16px}
+  .seg button{padding:0 14px}
+  .mise-hero .sub{max-width:none}
+}
+@media (max-width:360px){
+  .top .wrap{gap:2px}
+  .brand>svg{width:28px;height:28px}
+  .tracker{gap:2px}
+  .tracker button{padding:7px 6px;font-size:11.5px}
+  .top .ghost{padding:7px 4px}
+  .meal{padding:10px}
+  .bar .btn{padding:0 10px}
+}
+/* Short landscape phones: don't let the sticky header eat the screen */
+@media (max-height:480px) and (orientation:landscape){
+  header.top{position:static}
+  .top .wrap{height:56px}
+}

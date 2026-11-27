@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mise — Make more with what you have</title>
+<meta name="description" content="Mise turns the ingredients you already have into dishes you can cook now, then walks you through every step with pictures. No sign-up, works offline.">
+<meta name="theme-color" content="#244C3A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mise — Make more with what you have">
+<meta property="og:description" content="Add the ingredients in your kitchen and see what you can cook right now, with step-by-step pictures.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2214%22%20fill%3D%22%23244C3A%22%2F%3E%3Cpath%20d%3D%22M10%2025h28c-1%209-6%2013-14%2013S11%2034%2010%2025Z%22%20fill%3D%22%23F8F5EC%22%2F%3E%3Cpath%20d%3D%22M13%2022v-9l11%209%2011-9v9%22%20stroke%3D%22%23F8F5EC%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2211%22%20r%3D%223%22%20fill%3D%22%23E9A15F%22%2F%3E%3C%2Fsvg%3E">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("mise-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/mobile.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/trust.css">
+<link rel="stylesheet" href="css/about.css">
+<link rel="stylesheet" href="css/cook-extras.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand" aria-label="Mise"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="14" fill="#244C3A"/><path d="M10 25h28c-1 9-6 13-14 13S11 34 10 25Z" fill="#F8F5EC"/><path d="M13 22v-9l11 9 11-9v9" stroke="#F8F5EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11" r="3" fill="#E9A15F"/></svg><span>mise<span class="brand-dot">.</span></span></div>
+    <nav class="tracker" id="tracker" aria-label="Steps"></nav>
+    <div style="display:flex;gap:2px">
+      <button class="ghost" id="themeBtn" data-act="theme" aria-label="Switch theme"></button>
+      <button class="ghost" data-act="reset" aria-label="Start over"><svg class="i" viewBox="0 0 24 24"><path d="M4 5v5h5M5.5 15a7.5 7.5 0 101.8-7.8L4 10"/></svg><span class="lbl">Reset</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+<div id="barmount"></div>
+
+<script src="js/config.js" defer></script>
+<script src="js/food-map.js" defer></script>
+<script src="js/data.js" defer></script>
+<script src="js/icons.js" defer></script>
+<script src="js/substitutions.js" defer></script>
+<script src="js/state.js" defer></script>
+<script src="js/helpers.js" defer></script>
+<script src="js/generated-dishes.js" defer></script>
+<script src="js/data-audit.js" defer></script>
+<script src="js/views.js" defer></script>
+<script src="js/photos-online.js" defer></script>
+<script src="js/step-illustrations.js" defer></script>
+<script src="js/dish-illustrations.js" defer></script>
+<script src="js/step-visuals.js" defer></script>
+<script src="js/live-counter.js" defer></script>
+<script src="js/feedback.js" defer></script>
+<script src="js/focus-mode.js" defer></script>
+<script src="js/timer.js" defer></script>
+<script src="js/events.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
