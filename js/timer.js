@@ -1,0 +1,11 @@
+"use strict";
+/* Timer */
+
+/* ---------- Timer ---------- */
+function remaining(i){let t=S.timers[i];return t?Math.max(0,t.end?Math.ceil((t.end-Date.now())/1000):t.left):0;}
+function stopTimer(i){if(i===undefined)S.timers={};else delete S.timers[i];}
+function toggleTimer(i){let t=S.timers[i];if(t&&t.end){t.left=remaining(i);t.end=0;}else{let left=t?t.left:S.recipe.steps[i][2]*60;if(left>0)S.timers[i]={left,end:Date.now()+left*1000};}render();}
+setInterval(()=>{let changed=false;Object.keys(S.timers).forEach(i=>{let t=S.timers[i];if(!t.end)return;let n=remaining(i);document.querySelectorAll('[data-timer="'+i+'"]').forEach(function(el){el.textContent=fmt(n);});if(!n){t.end=0;t.left=0;changed=true;beep();buzz([300,120,300,120,300]);}});if(changed)render();},250);
+function invalidate(){closeFocus();S.celebrated=null;S.limit=24;S.focus="";S.lastPick=null;++tok;if(controller)controller.abort();S.results=null;S.recipe=null;S.done=[];S.checked={};S.timer=null;S.timers={};S.amounts={};S.online={status:'idle',list:[]};S.onlineMap={};save();}
+function save(){try{localStorage.setItem('mise-session-v1',JSON.stringify({pantry:S.pantry,meal:S.meal,maxTime:S.maxTime,view:S.view,recipe:S.recipe,done:S.done,checked:S.checked,timer:S.timer,people:S.people,amounts:S.amounts,timers:S.timers}));}catch(e){}}
+function restore(){try{localStorage.removeItem('mise-spoon');let d=JSON.parse(localStorage.getItem('mise-session-v1'));if(!d||!Array.isArray(d.pantry)||!d.pantry.every(x=>typeof x==='string')||!MEALS.some(m=>m.id===d.meal)&&d.meal!==null||!TIMES.some(t=>t[0]===d.maxTime))return;S.people=[1,2,3,4,5,6,8].includes(d.people)?d.people:2;S.pantry=d.pantry;S.meal=d.meal||"any";S.maxTime=d.maxTime;if(canGo()&&['results','cook'].includes(d.view)){evaluate();S.view='results';if(d.recipe&&Array.isArray(d.recipe.steps)&&d.recipe.steps.length>=2&&Array.isArray(d.recipe.req)){S.recipe=d.recipe.prepped?d.recipe:withPrep(find(d.recipe.id)||d.recipe);if(!eligible(S.recipe)){S.recipe=null;return;}S.done=Array.isArray(d.done)?d.done.slice(0,S.recipe.steps.length):[];S.checked=d.checked||{};S.amounts=d.amounts||{};S.timers=d.timers||{};S.timer=d.timer&&S.recipe.steps[d.timer.i]&&Number.isFinite(d.timer.left)?d.timer:null;if(d.view==='cook')S.view='cook';}}}catch(e){}}
